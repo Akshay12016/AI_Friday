@@ -1,0 +1,1 @@
+Event-Driven Architecture Principles: Use an event broker (e.g., Kafka, RabbitMQ) for asynchronous communication. Producers publish events, and consumers subscribe to them. This promotes loose coupling and scalability.

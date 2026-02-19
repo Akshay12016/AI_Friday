@@ -1,0 +1,6 @@
+streamlit
+firebase-admin
+chromadb
+python-dotenv
+google-generativeai
+PyMuPDF

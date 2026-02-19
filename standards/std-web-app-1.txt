@@ -1,0 +1,1 @@
+Standard Web Application Architecture: Must include a firewall, a load balancer, web servers in a DMZ, application servers, and a database in a secure, internal network. Communication must be secured with TLS.

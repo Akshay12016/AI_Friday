@@ -1,0 +1,170 @@
+========================================================
+DUMMY ARCHITECTURE DOCUMENT (INTENTIONALLY FLAWED)
+Online Ticket Booking Platform
+========================================================
+
+1. SYSTEM OVERVIEW
+------------------
+The system is an Online Ticket Booking Platform designed to handle
+user registrations, ticket purchases, and notifications.
+
+Components:
+- Single backend service handling all business logic
+- Web frontend hosted on a public server
+- Shared database used by all modules
+- Email notification module triggered via database polling
+- Direct client access to backend service
+
+
+2. ARCHITECTURE DESIGN
+----------------------
+
+2.1 Client Layer
+- Users access the system via browser/mobile app.
+- Clients directly call backend endpoints.
+
+2.2 Backend Layer
+- One monolithic service handling:
+  * User management
+  * Booking management
+  * Payment processing
+  * Notifications
+
+2.3 Database Layer
+- One centralized MySQL database.
+- All modules share the same schema.
+
+2.4 Notification Processing
+- A scheduled job polls the database every 2 minutes
+  to detect new bookings.
+- Sends email notifications.
+
+
+3. DEPLOYMENT ARCHITECTURE
+--------------------------
+- Web server and database deployed on the same VM.
+- System exposed directly to the internet.
+- No load balancer used.
+- No firewall configuration documented.
+- Communication occurs over HTTP.
+
+
+4. COMMUNICATION FLOW
+---------------------
+1. User sends booking request.
+2. Backend writes booking to database.
+3. Scheduler polls database for new records.
+4. Notification service sends emails.
+
+
+5. SCALABILITY STRATEGY
+-----------------------
+- Vertical scaling by increasing server RAM.
+- No horizontal scaling strategy.
+
+
+6. SECURITY APPROACH
+--------------------
+- Basic login with username/password.
+- No TLS encryption.
+- Database accessible from public network.
+
+
+
+========================================================
+VALIDATION AGAINST STANDARD ARCHITECTURES
+========================================================
+
+A. EVENT-DRIVEN ARCHITECTURE PRINCIPLES
+---------------------------------------
+Standard:
+Use an event broker (e.g., Apache Kafka, RabbitMQ) for asynchronous
+communication. Producers publish events and consumers subscribe,
+promoting loose coupling and scalability.
+
+Violations:
+- Uses database polling instead of event-driven messaging.
+- No event broker used.
+- Tight coupling between booking and notification logic.
+
+Recommended Fix:
+- Publish BookingCreated event to a message broker.
+- Notification service subscribes asynchronously.
+
+
+B. MICROSERVICES REFERENCE ARCHITECTURE
+---------------------------------------
+Standard:
+- Services must be independently deployable.
+- Communication via lightweight protocols (HTTP/REST or gRPC).
+- API Gateway required for external access.
+- Each service should have its own database.
+
+Violations:
+- Monolithic backend.
+- No API Gateway.
+- Shared database.
+- Services cannot be deployed independently.
+
+Recommended Fix:
+Split into services:
+- User Service
+- Booking Service
+- Payment Service
+- Notification Service
+
+Add:
+- API Gateway
+- Separate database per service
+
+
+C. STANDARD WEB APPLICATION ARCHITECTURE
+----------------------------------------
+Standard:
+- Firewall protection
+- Load balancer
+- Web servers in DMZ
+- Application servers
+- Database in secure internal network
+- TLS encryption required
+
+Violations:
+- No firewall or DMZ.
+- No load balancer.
+- Database exposed publicly.
+- Uses HTTP instead of HTTPS.
+- Web and database hosted on same VM.
+
+Recommended Fix:
+- Place web servers in DMZ.
+- Add firewall and load balancer.
+- Move database to internal network.
+- Enforce TLS encryption.
+
+
+========================================================
+CRITICAL ISSUES SUMMARY
+========================================================
+
+Architecture Issues:
+- Monolithic design
+- Tight coupling via database polling
+- No event-driven messaging
+
+Scalability Issues:
+- No horizontal scaling
+- Single point of failure
+
+Security Issues:
+- Public database exposure
+- No TLS encryption
+- No firewall
+
+Standards Compliance:
+- Violates event-driven architecture principles
+- Violates microservices architecture standards
+- Violates standard web application architecture
+
+========================================================
+END OF DOCUMENT
+========================================================

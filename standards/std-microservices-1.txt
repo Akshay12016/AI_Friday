@@ -1,0 +1,1 @@
+Microservices Reference Architecture: Services must be independently deployable. Communication should be over lightweight protocols like HTTP/REST or gRPC. An API Gateway is mandatory for external access. Each service should have its own database.
